@@ -24,18 +24,18 @@ build() {
 
     COMMIT=$(git rev-parse --short HEAD)
 
-    docker build -t python-runner:$COMMIT ./containers/python
+    docker build -t python-runner ./containers/python
 
-    docker build -t node-runner:$COMMIT ./containers/nodejs
+    docker build -t node-runner ./containers/nodejs
 
     docker build \
-    -t polyglot-api:$COMMIT \
+    -t polyglot-api \
     -f containers/api/Dockerfile .
 }
 
 test() {
 
-    docker compose up -d
+    # docker compose up -d
 
     sleep 5
 

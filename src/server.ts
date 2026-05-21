@@ -50,11 +50,13 @@ app.post("/execute", async (req, res) => {
 
     fs.writeFileSync(filepath, code);
 
-    const dockerCommand = `
+    const tempDir = path.resolve(__dirname, "../temp");
+
+const dockerCommand = `
 docker run --rm \
 --memory=256m \
 --cpus=0.5 \
--v ${path.resolve(filepath)}:/app/${id}.${extension} \
+-v ${tempDir}:/app \
 ${image} sh -c "${command}"
 `;
 
